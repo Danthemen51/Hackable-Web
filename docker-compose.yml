@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   nuxt:
     build: .
@@ -14,19 +12,19 @@ services:
       DATABASE_HOST: mysql
       DATABASE_USER: root
       DATABASE_PASSWORD: password
-      DATABASE_NAME: hackable_db
+      DATABASE_NAME: hackable_nuxt
+    command: ["npm", "run", "dev"] 
 
   mysql:
     image: mysql:8
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: password
-      MYSQL_DATABASE: hackable_db
+      MYSQL_DATABASE: hackable_nuxt
     ports:
       - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
-      - ./init.sql:/docker-entrypoint-initdb.d/init.sql  # Menjalankan skrip SQL otomatis
 
 volumes:
   mysql_data:
